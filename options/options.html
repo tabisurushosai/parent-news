@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Parent News - 設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Parent News 設定</h1>
+    
+    <section>
+      <h2>お気に入りキーワード</h2>
+      <p>キーワードをカンマ区切りで入力してください。これらのキーワードを含む記事が優先的に表示されます。</p>
+      <textarea id="favorite-keywords" rows="3" placeholder="例: 不登校, 助成金, 給付金"></textarea>
+    </section>
+
+    <div class="actions">
+      <button id="save-button">保存</button>
+      <span id="status"></span>
+    </div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
