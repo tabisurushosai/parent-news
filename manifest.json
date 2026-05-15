@@ -14,7 +14,8 @@
     "newtab": "newtab/newtab.html"
   },
   "background": {
-    "service_worker": "background/service_worker.js"
+    "service_worker": "background/service_worker.js",
+    "type": "module"
   },
   "options_ui": {
     "page": "options/options.html",

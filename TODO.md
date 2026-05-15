@@ -9,7 +9,7 @@
 
 ## Phase 2: RSS収集
 - [x] T004: lib/feeds.js でRSSフィードリスト(5サイト)
-- [ ] T005: background/service_worker.js で1時間ごとにfeed取得
+- [x] T005: background/service_worker.js で1時間ごとにfeed取得
 - [ ] T006: 取得した記事を chrome.storage.local に保存
 - [ ] T007: 重複排除(URLベース)
 
