@@ -34,12 +34,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             const card = document.createElement('div');
             card.className = 'news-card';
             if (article.isFavorite) card.classList.add('favorite');
+            if (article.isRead) card.classList.add('is-read');
 
             const formattedDate = formatDate(article.pubDate || article.fetchedAt);
             
             card.innerHTML = `
                 <div class="card-header">
-                    <h2><a href="${article.link}" target="_blank">${article.title}</a></h2>
+                    <h2><a href="${article.link}" target="_blank" class="news-link" data-link="${article.link}">${article.title}</a></h2>
                     <button class="fav-btn" data-link="${article.link}" title="お気に入りに追加/削除">
                         ${article.isFavorite ? '★' : '☆'}
                     </button>
@@ -57,8 +58,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // お気に入りボタンのイベントリスナー（委譲）
+    // イベントリスナー（委譲）
     newsContainer.addEventListener('click', async (e) => {
+        // お気に入りボタン
         if (e.target.classList.contains('fav-btn')) {
             const link = e.target.getAttribute('data-link');
             const updatedArticle = await storage.toggleFavorite(link);
@@ -82,6 +84,22 @@ document.addEventListener('DOMContentLoaded', async () => {
                     card.classList.remove('favorite');
                 }
             }
+        }
+        
+        // 記事リンク（既読管理）
+        if (e.target.classList.contains('news-link')) {
+            const link = e.target.getAttribute('data-link');
+            const updatedArticle = await storage.markAsRead(link);
+            
+            // ローカルデータを更新
+            const index = allArticles.findIndex(a => a.link === link);
+            if (index !== -1) {
+                allArticles[index] = updatedArticle;
+            }
+
+            // カードに既読クラスを追加
+            const card = e.target.closest('.news-card');
+            card.classList.add('is-read');
         }
     });
 

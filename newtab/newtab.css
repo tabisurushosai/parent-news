@@ -127,6 +127,14 @@ main {
     border-left: 5px solid #f1c40f;
 }
 
+.news-card.is-read {
+    opacity: 0.6;
+}
+
+.news-card.is-read:hover {
+    opacity: 1;
+}
+
 .news-card h2 a {
     color: #1a0dab;
     text-decoration: none;
