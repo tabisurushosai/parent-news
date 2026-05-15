@@ -8,15 +8,26 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const newsContainer = document.getElementById('news-container');
     const categoryTabs = document.getElementById('category-tabs');
+    const searchInput = document.getElementById('search-input');
     let allArticles = [];
     let currentCategory = 'all';
+    let currentSearchQuery = '';
+
+    // テキストをハイライトする関数
+    function highlightText(text, query) {
+        if (!query || !text) return text;
+        const regex = new RegExp(`(${query})`, 'gi');
+        return text.replace(regex, '<mark class="highlight">$1</mark>');
+    }
 
     // 記事を表示する関数
-    function displayArticles(articles, category) {
+    function displayArticles(articles, category, query = '') {
         // 表示をクリア
         newsContainer.innerHTML = '';
 
         let filteredArticles;
+        
+        // カテゴリフィルタ
         if (category === 'all') {
             filteredArticles = articles;
         } else if (category === 'お気に入り') {
@@ -25,8 +36,21 @@ document.addEventListener('DOMContentLoaded', async () => {
             filteredArticles = articles.filter(article => article.category === category);
         }
 
+        // 検索フィルタ
+        if (query) {
+            const lowerQuery = query.toLowerCase();
+            filteredArticles = filteredArticles.filter(article => 
+                (article.title && article.title.toLowerCase().includes(lowerQuery)) ||
+                (article.summary && article.summary.toLowerCase().includes(lowerQuery)) ||
+                (article.description && article.description.toLowerCase().includes(lowerQuery))
+            );
+        }
+
         if (filteredArticles.length === 0) {
-            newsContainer.innerHTML = `<div class="loading">「${category}」のニュースはありません。</div>`;
+            const message = query 
+                ? `「${query}」に一致するニュースはありません。`
+                : `「${category}」のニュースはありません。`;
+            newsContainer.innerHTML = `<div class="loading">${message}</div>`;
             return;
         }
 
@@ -38,14 +62,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const formattedDate = formatDate(article.pubDate || article.fetchedAt);
             
+            const displayTitle = highlightText(article.title, query);
+            const displaySummary = highlightText(article.summary || article.description || '要約を作成中...', query);
+
             card.innerHTML = `
                 <div class="card-header">
-                    <h2><a href="${article.link}" target="_blank" class="news-link" data-link="${article.link}">${article.title}</a></h2>
+                    <h2><a href="${article.link}" target="_blank" class="news-link" data-link="${article.link}">${displayTitle}</a></h2>
                     <button class="fav-btn" data-link="${article.link}" title="お気に入りに追加/削除">
                         ${article.isFavorite ? '★' : '☆'}
                     </button>
                 </div>
-                <div class="news-summary">${article.summary || article.description || '要約を作成中...'}</div>
+                <div class="news-summary">${displaySummary}</div>
                 <div class="news-meta">
                     <div>
                         <span class="news-source">${article.source || '不明なソース'}</span>

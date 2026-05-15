@@ -194,6 +194,14 @@ main {
     font-weight: bold;
 }
 
+.highlight {
+    background-color: #fffde7;
+    border-bottom: 2px solid #ffd600;
+    padding: 0 2px;
+    border-radius: 2px;
+    color: #000;
+}
+
 .news-date {
     color: #90949c;
 }
