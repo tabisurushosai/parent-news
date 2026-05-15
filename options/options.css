@@ -85,9 +85,27 @@ button:hover {
   background-color: #0056b3;
 }
 
-#status {
+button.secondary-button {
+  background-color: #6c757d;
   font-size: 14px;
+  padding: 8px 16px;
+}
+
+button.secondary-button:hover {
+  background-color: #5a6268;
+}
+
+#status, #update-status {
+  font-size: 14px;
+}
+
+#status {
   color: #28a745;
+}
+
+#update-status {
+  color: #007bff;
+  margin-left: 10px;
 }
 
 @media (prefers-color-scheme: dark) {

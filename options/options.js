@@ -50,5 +50,31 @@ async function saveSettings() {
   }, 2000);
 }
 
+async function manualUpdate() {
+  const updateStatus = document.getElementById('update-status');
+  const updateBtn = document.getElementById('update-now-button');
+  
+  updateBtn.disabled = true;
+  updateStatus.textContent = '更新中... (数十秒かかる場合があります)';
+  
+  try {
+    // backgroundにメッセージを送信
+    chrome.runtime.sendMessage({ action: 'FETCH_FEEDS_NOW' }, (response) => {
+      if (chrome.runtime.lastError) {
+        updateStatus.textContent = 'エラー: ' + chrome.runtime.lastError.message;
+      } else if (response && response.success) {
+        updateStatus.textContent = '更新完了！';
+      } else {
+        updateStatus.textContent = '更新に失敗しました。';
+      }
+      updateBtn.disabled = false;
+    });
+  } catch (error) {
+    updateStatus.textContent = 'エラーが発生しました。';
+    updateBtn.disabled = false;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', loadSettings);
 document.getElementById('save-button').addEventListener('click', saveSettings);
+document.getElementById('update-now-button').addEventListener('click', manualUpdate);

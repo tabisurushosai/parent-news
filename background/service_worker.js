@@ -19,6 +19,18 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   }
 });
 
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.action === 'FETCH_FEEDS_NOW') {
+    fetchFeeds().then(() => {
+      sendResponse({ success: true });
+    }).catch(error => {
+      console.error('Manual fetch failed:', error);
+      sendResponse({ success: false, error: error.message });
+    });
+    return true; // Keep the message channel open for async response
+  }
+});
+
 async function fetchFeeds() {
   console.log('Fetching feeds started at', new Date().toISOString());
   let allNewArticles = [];
