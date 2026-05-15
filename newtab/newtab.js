@@ -16,23 +16,34 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 表示をクリア
         newsContainer.innerHTML = '';
 
-        const filteredArticles = category === 'all' 
-            ? articles 
-            : articles.filter(article => article.category === category);
+        let filteredArticles;
+        if (category === 'all') {
+            filteredArticles = articles;
+        } else if (category === 'お気に入り') {
+            filteredArticles = articles.filter(article => article.isFavorite);
+        } else {
+            filteredArticles = articles.filter(article => article.category === category);
+        }
 
         if (filteredArticles.length === 0) {
-            newsContainer.innerHTML = `<div class="loading">「${category === 'all' ? 'すべて' : category}」のニュースはありません。</div>`;
+            newsContainer.innerHTML = `<div class="loading">「${category}」のニュースはありません。</div>`;
             return;
         }
 
         filteredArticles.forEach(article => {
             const card = document.createElement('div');
             card.className = 'news-card';
+            if (article.isFavorite) card.classList.add('favorite');
 
             const formattedDate = formatDate(article.pubDate || article.fetchedAt);
             
             card.innerHTML = `
-                <h2><a href="${article.link}" target="_blank">${article.title}</a></h2>
+                <div class="card-header">
+                    <h2><a href="${article.link}" target="_blank">${article.title}</a></h2>
+                    <button class="fav-btn" data-link="${article.link}" title="お気に入りに追加/削除">
+                        ${article.isFavorite ? '★' : '☆'}
+                    </button>
+                </div>
                 <div class="news-summary">${article.summary || article.description || '要約を作成中...'}</div>
                 <div class="news-meta">
                     <div>
@@ -45,6 +56,34 @@ document.addEventListener('DOMContentLoaded', async () => {
             newsContainer.appendChild(card);
         });
     }
+
+    // お気に入りボタンのイベントリスナー（委譲）
+    newsContainer.addEventListener('click', async (e) => {
+        if (e.target.classList.contains('fav-btn')) {
+            const link = e.target.getAttribute('data-link');
+            const updatedArticle = await storage.toggleFavorite(link);
+            
+            // ローカルデータを更新
+            const index = allArticles.findIndex(a => a.link === link);
+            if (index !== -1) {
+                allArticles[index] = updatedArticle;
+            }
+
+            // 現在のカテゴリがお気に入りなら、再描画
+            if (currentCategory === 'お気に入り') {
+                displayArticles(allArticles, currentCategory);
+            } else {
+                // ボタンの表示だけ切り替え
+                e.target.textContent = updatedArticle.isFavorite ? '★' : '☆';
+                const card = e.target.closest('.news-card');
+                if (updatedArticle.isFavorite) {
+                    card.classList.add('favorite');
+                } else {
+                    card.classList.remove('favorite');
+                }
+            }
+        }
+    });
 
     // タブクリックのイベントリスナー
     categoryTabs.addEventListener('click', (e) => {

@@ -91,9 +91,40 @@ main {
 }
 
 .news-card h2 {
-    margin: 0 0 10px 0;
+    margin: 0;
     font-size: 18px;
     line-height: 1.4;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.fav-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #ccc;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s, transform 0.1s;
+}
+
+.fav-btn:hover {
+    transform: scale(1.2);
+}
+
+.news-card.favorite .fav-btn {
+    color: #f1c40f;
+}
+
+.news-card.favorite {
+    border-left: 5px solid #f1c40f;
 }
 
 .news-card h2 a {
