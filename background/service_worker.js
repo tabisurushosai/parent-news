@@ -1,6 +1,7 @@
 import { feeds } from '../lib/feeds.js';
 import { parseRSS } from '../lib/parser.js';
 import { storage } from '../lib/storage.js';
+import { ai } from '../lib/ai.js';
 
 const ALARM_NAME = 'FETCH_FEEDS_ALARM';
 
@@ -31,7 +32,8 @@ async function fetchFeeds() {
       const articles = parseRSS(xml);
       articles.forEach(a => {
         a.source = feed.name;
-        a.category = feed.category;
+        // Default category from feed, but AI will refine it
+        a.category = feed.category || 'その他';
       });
       allNewArticles = allNewArticles.concat(articles);
     } catch (error) {
@@ -40,7 +42,34 @@ async function fetchFeeds() {
   }
   
   if (allNewArticles.length > 0) {
-    await storage.addArticles(allNewArticles);
-    console.log(`Saved ${allNewArticles.length} articles to storage.`);
+    // Check which articles are actually new (not in storage)
+    const currentArticles = await storage.getArticles();
+    const existingLinks = new Set(currentArticles.map(a => a.link));
+    const uniqueNewArticles = allNewArticles.filter(a => a.link && !existingLinks.has(a.link));
+
+    if (uniqueNewArticles.length > 0) {
+      console.log(`Processing ${uniqueNewArticles.length} new articles for summarization...`);
+      const apiKey = await ai.getApiKey();
+      
+      // Process only a limited number of new articles at once to avoid hitting limits
+      // or taking too long. Let's say top 10 from the batch.
+      const toProcess = uniqueNewArticles.slice(0, 10);
+      
+      for (const article of toProcess) {
+        if (apiKey) {
+          try {
+            const { summary, category } = await ai.summarizeArticle(article);
+            article.summary = summary;
+            article.category = category;
+            console.log(`Summarized: ${article.title}`);
+          } catch (e) {
+            console.error(`AI Summarization failed for ${article.title}:`, e);
+          }
+        }
+      }
+      
+      await storage.addArticles(uniqueNewArticles);
+      console.log(`Saved ${uniqueNewArticles.length} unique articles to storage.`);
+    }
   }
 }
