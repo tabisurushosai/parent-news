@@ -10,8 +10,8 @@
 ## Phase 2: RSS収集
 - [x] T004: lib/feeds.js でRSSフィードリスト(5サイト)
 - [x] T005: background/service_worker.js で1時間ごとにfeed取得
-- [ ] T006: 取得した記事を chrome.storage.local に保存
-- [ ] T007: 重複排除(URLベース)
+- [x] T006: 取得した記事を chrome.storage.local に保存
+- [x] T007: 重複排除(URLベース)
 
 ## Phase 3: AI要約
 - [ ] T008: lib/ai.js で Gemini API クライアント
