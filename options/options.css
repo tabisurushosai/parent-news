@@ -89,3 +89,46 @@ button:hover {
   font-size: 14px;
   color: #28a745;
 }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #e0e0e0;
+  }
+
+  .container {
+    background: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  h1 {
+    border-bottom-color: #333;
+  }
+
+  p {
+    color: #aaa;
+  }
+
+  textarea {
+    background-color: #2c2c2c;
+    border-color: #444;
+    color: #fff;
+  }
+
+  .category-item {
+    background: #2c2c2c;
+    color: #ccc;
+  }
+
+  .category-item:hover {
+    background: #3d3d3d;
+  }
+
+  button {
+    background-color: #0062cc;
+  }
+
+  button:hover {
+    background-color: #004a99;
+  }
+}
