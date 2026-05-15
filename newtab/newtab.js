@@ -58,6 +58,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // 検索入力のイベントリスナー
+    searchInput.addEventListener('input', (e) => {
+        currentSearchQuery = e.target.value.trim();
+        displayArticles(allArticles, currentCategory, currentSearchQuery);
+    });
+
     // イベントリスナー（委譲）
     newsContainer.addEventListener('click', async (e) => {
         // お気に入りボタン
@@ -73,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // 現在のカテゴリがお気に入りなら、再描画
             if (currentCategory === 'お気に入り') {
-                displayArticles(allArticles, currentCategory);
+                displayArticles(allArticles, currentCategory, currentSearchQuery);
             } else {
                 // ボタンの表示だけ切り替え
                 e.target.textContent = updatedArticle.isFavorite ? '★' : '☆';
@@ -111,7 +117,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.target.classList.add('active');
 
             currentCategory = e.target.getAttribute('data-category');
-            displayArticles(allArticles, currentCategory);
+            displayArticles(allArticles, currentCategory, currentSearchQuery);
         }
     });
 
@@ -123,11 +129,25 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        displayArticles(allArticles, currentCategory);
+        displayArticles(allArticles, currentCategory, currentSearchQuery);
 
     } catch (error) {
         console.error('Failed to load articles:', error);
         newsContainer.innerHTML = '<div class="loading">ニュースの読み込みに失敗しました。</div>';
+    }
+});
+
+function formatDate(dateString) {
+    if (!dateString) return '';
+    try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return dateString;
+        return `${date.getMonth() + 1}/${date.getDate()} ${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
+    } catch (e) {
+        return dateString;
+    }
+}
+ntainer.innerHTML = '<div class="loading">ニュースの読み込みに失敗しました。</div>';
     }
 });
 
