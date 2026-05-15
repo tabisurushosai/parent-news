@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         filteredArticles.forEach(article => {
             const card = document.createElement('div');
             card.className = 'news-card';
+            if (article.category === '助成金') card.classList.add('grant-card');
             if (article.isFavorite) card.classList.add('favorite');
             if (article.isRead) card.classList.add('is-read');
 
@@ -64,6 +65,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             
             const displayTitle = highlightText(article.title, query);
             const displaySummary = highlightText(article.summary || article.description || '要約を作成中...', query);
+
+            let grantInfoHtml = '';
+            if (article.category === '助成金' && (article.deadline || article.target || article.amount)) {
+                grantInfoHtml = `
+                    <div class="grant-info">
+                        ${article.deadline ? `<div class="grant-field"><span class="label">締切:</span> ${article.deadline}</div>` : ''}
+                        ${article.target ? `<div class="grant-field"><span class="label">対象:</span> ${article.target}</div>` : ''}
+                        ${article.amount ? `<div class="grant-field"><span class="label">金額:</span> ${article.amount}</div>` : ''}
+                    </div>
+                `;
+            }
 
             card.innerHTML = `
                 <div class="card-header">
@@ -73,10 +85,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                     </button>
                 </div>
                 <div class="news-summary">${displaySummary}</div>
+                ${grantInfoHtml}
                 <div class="news-meta">
                     <div>
                         <span class="news-source">${article.source || '不明なソース'}</span>
-                        <span class="news-category">${article.category || 'その他'}</span>
+                        <span class="news-category category-${article.category || 'other'}">${article.category || 'その他'}</span>
                     </div>
                     <span class="news-date">${formattedDate}</span>
                 </div>

@@ -190,8 +190,45 @@ main {
 
 .news-category {
     margin-left: 10px;
-    color: #3498db;
     font-weight: bold;
+}
+
+.category-助成金 { color: #e67e22; }
+.category-不登校 { color: #9b59b6; }
+.category-発達 { color: #2ecc71; }
+.category-学校政策 { color: #34495e; }
+.category-家庭教育 { color: #e74c3c; }
+.category-other { color: #3498db; }
+
+/* 助成金カード特有のスタイル */
+.news-card.grant-card {
+    background-color: #fffaf0;
+    border-color: #f39c12;
+}
+
+.grant-info {
+    background-color: #fff;
+    border: 1px dashed #f39c12;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.grant-field {
+    margin-bottom: 4px;
+    display: flex;
+}
+
+.grant-field:last-child {
+    margin-bottom: 0;
+}
+
+.grant-field .label {
+    font-weight: bold;
+    color: #e67e22;
+    width: 45px;
+    flex-shrink: 0;
 }
 
 .highlight {
