@@ -113,3 +113,12 @@ gemini終了コード: 0
 YOLO mode is enabled. All tool calls will be automatically approved.
 YOLO mode is enabled. All tool calls will be automatically approved.
 Ripgrep is not available. Falling back to GrepTool.
+要約カードのUI（タイトル、3行要約、ソース、日付）を実装し、新しいタブ画面でニュースを表示できるようにしました。
+gemini終了コード: 0
+✓ 進捗あり: cbbc87d3fb6fe53b5234754704734291dc1da0b0
+
+===== [parent-news] 反復 9 : 2026年 5月15日 金曜日 14時27分36秒 JST =====
+残タスク数: 17
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Ripgrep is not available. Falling back to GrepTool.

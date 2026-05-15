@@ -7,19 +7,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     dateElement.textContent = new Date().toLocaleDateString('ja-JP', options);
 
     const newsContainer = document.getElementById('news-container');
+    const categoryTabs = document.getElementById('category-tabs');
+    let allArticles = [];
+    let currentCategory = 'all';
 
-    try {
-        const articles = await storage.getArticles();
-        
-        if (articles.length === 0) {
-            newsContainer.innerHTML = '<div class="loading">ニュースがまだありません。しばらくしてから再度ご確認ください。</div>';
-            return;
-        }
-
+    // 記事を表示する関数
+    function displayArticles(articles, category) {
         // 表示をクリア
         newsContainer.innerHTML = '';
 
-        articles.forEach(article => {
+        const filteredArticles = category === 'all' 
+            ? articles 
+            : articles.filter(article => article.category === category);
+
+        if (filteredArticles.length === 0) {
+            newsContainer.innerHTML = `<div class="loading">「${category === 'all' ? 'すべて' : category}」のニュースはありません。</div>`;
+            return;
+        }
+
+        filteredArticles.forEach(article => {
             const card = document.createElement('div');
             card.className = 'news-card';
 
@@ -38,6 +44,29 @@ document.addEventListener('DOMContentLoaded', async () => {
             `;
             newsContainer.appendChild(card);
         });
+    }
+
+    // タブクリックのイベントリスナー
+    categoryTabs.addEventListener('click', (e) => {
+        if (e.target.classList.contains('tab-btn')) {
+            // アクティブなタブを更新
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+
+            currentCategory = e.target.getAttribute('data-category');
+            displayArticles(allArticles, currentCategory);
+        }
+    });
+
+    try {
+        allArticles = await storage.getArticles();
+        
+        if (allArticles.length === 0) {
+            newsContainer.innerHTML = '<div class="loading">ニュースがまだありません。しばらくしてから再度ご確認ください。</div>';
+            return;
+        }
+
+        displayArticles(allArticles, currentCategory);
 
     } catch (error) {
         console.error('Failed to load articles:', error);
