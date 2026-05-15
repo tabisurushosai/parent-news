@@ -47,25 +47,27 @@ async function fetchFeeds() {
     }
   }
   
-  if (allNewArticles.length > 0) {
-    // Check which articles are actually new (not in storage)
+  if (allNewArticles.length > 0 || true) { // Always check for unsummarized articles
     const currentArticles = await storage.getArticles();
     const existingLinks = new Set(currentArticles.map(a => a.link));
     const uniqueNewArticles = allNewArticles.filter(a => a.link && !existingLinks.has(a.link));
 
-    if (uniqueNewArticles.length > 0) {
-      console.log(`Processing ${uniqueNewArticles.length} new articles for summarization...`);
+    // Combine new articles and existing articles that lack a summary
+    // We'll process up to 10 articles total per run
+    let articlesToSummarize = [...uniqueNewArticles];
+    
+    // Also look for existing articles that need summary
+    const unsummarizedExisting = currentArticles.filter(a => !a.summary).slice(0, 10);
+    articlesToSummarize = [...articlesToSummarize, ...unsummarizedExisting].slice(0, 10);
+
+    if (articlesToSummarize.length > 0) {
+      console.log(`Processing ${articlesToSummarize.length} articles for summarization...`);
       const apiKey = await ai.getApiKey();
       
-      // Process only a limited number of new articles at once to avoid hitting limits
-      // or taking too long. Let's say top 10 from the batch.
-      const toProcess = uniqueNewArticles.slice(0, 10);
-      
-      for (const article of toProcess) {
-        if (apiKey) {
+      if (apiKey) {
+        for (const article of articlesToSummarize) {
           try {
             const result = await ai.summarizeArticle(article);
-            // Assign all returned fields (summary, category, deadline, target, amount)
             Object.assign(article, result);
             console.log(`Summarized: ${article.title}`);
           } catch (e) {
@@ -73,9 +75,16 @@ async function fetchFeeds() {
           }
         }
       }
-      
+    }
+
+    // If we have new articles, add them to storage
+    if (uniqueNewArticles.length > 0) {
       await storage.addArticles(uniqueNewArticles);
       console.log(`Saved ${uniqueNewArticles.length} unique articles to storage.`);
+    } else if (articlesToSummarize.some(a => a.summary)) {
+      // If we summarized some existing articles, we need to save the whole list back
+      await storage.saveArticles(currentArticles);
+      console.log(`Updated summaries for existing articles.`);
     }
   }
 

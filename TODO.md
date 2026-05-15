@@ -49,3 +49,4 @@
 - [x] T028: README完成
 - [x] T029: lib/storage.js の markAsRead バグ修正 (saveSettings -> saveArticles)
 - [x] T030: background/service_worker.js で助成金情報(締切/対象/金額)を抽出・保存するように修正
+- [x] T031: 未要約の記事が後から要約されるように background/service_worker.js のロジックを改善

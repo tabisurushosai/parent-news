@@ -304,3 +304,12 @@ gemini終了コード: 0
 YOLO mode is enabled. All tool calls will be automatically approved.
 YOLO mode is enabled. All tool calls will be automatically approved.
 Ripgrep is not available. Falling back to GrepTool.
+T030: 助成金情報の抽出漏れを修正し、全ての仕様を実装完了しました。
+gemini終了コード: 0
+✓ 進捗あり: b4d747eac8e4685a8a0b36793bf5dfd922c7a594
+
+===== [parent-news] 反復 23 : 2026年 5月15日 金曜日 14時50分46秒 JST =====
+残タスク数: 1
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Ripgrep is not available. Falling back to GrepTool.
