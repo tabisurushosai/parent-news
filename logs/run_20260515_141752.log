@@ -256,3 +256,13 @@ gemini終了コード: 0
 YOLO mode is enabled. All tool calls will be automatically approved.
 YOLO mode is enabled. All tool calls will be automatically approved.
 Ripgrep is not available. Falling back to GrepTool.
+T023: オプション画面にGemini APIキー入力機能を追加し、AIクライアントが設定されたキーを使用するように修正しました。
+gemini終了コード: 0
+✓ 進捗あり: 5bb46b4d584dd456a5e518dc11afcb6d1ee20e4e
+
+===== [parent-news] 反復 18 : 2026年 5月15日 金曜日 14時46分02秒 JST =====
+残タスク数: 6
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Ripgrep is not available. Falling back to GrepTool.
+Error executing tool replace: Error: Failed to edit, could not find the string to replace.

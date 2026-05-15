@@ -78,4 +78,64 @@ async function fetchFeeds() {
       console.log(`Saved ${uniqueNewArticles.length} unique articles to storage.`);
     }
   }
+
+  // Check for weekly digest (Monday only)
+  await checkWeeklyDigest();
+}
+
+async function checkWeeklyDigest() {
+  const now = new Date();
+  if (now.getDay() !== 1) return; // Only on Monday
+
+  const weekId = getMondayDate();
+  const digests = await storage.getWeeklyDigests();
+  if (digests.some(d => d.weekId === weekId)) {
+    console.log(`Weekly digest for ${weekId} already exists.`);
+    return;
+  }
+
+  console.log(`Generating weekly digest for ${weekId}...`);
+  const articles = await storage.getArticles();
+  
+  // Filter articles from the last 7 days
+  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const weeklyArticles = articles.filter(a => {
+    const fetchedAt = a.fetchedAt ? new Date(a.fetchedAt) : new Date(0);
+    return fetchedAt >= sevenDaysAgo;
+  });
+
+  // Select top articles: favorites first, then most recent
+  let topArticles = weeklyArticles.filter(a => a.isFavorite);
+  if (topArticles.length < 5) {
+    const nonFavorites = weeklyArticles.filter(a => !a.isFavorite)
+      .sort((a, b) => new Date(b.fetchedAt) - new Date(a.fetchedAt));
+    topArticles = [...topArticles, ...nonFavorites.slice(0, 10 - topArticles.length)];
+  } else {
+    topArticles = topArticles.slice(0, 10);
+  }
+
+  if (topArticles.length > 0) {
+    const apiKey = await ai.getApiKey();
+    if (apiKey) {
+      try {
+        const digest = await ai.generateWeeklyDigest(topArticles, weekId);
+        await storage.saveWeeklyDigest(digest);
+        console.log(`Weekly digest for ${weekId} saved.`);
+      } catch (e) {
+        console.error('Failed to generate weekly digest:', e);
+      }
+    }
+  }
+}
+
+function getMondayDate() {
+  const d = new Date();
+  const day = d.getDay();
+  // If Sunday (0), we want the previous Monday (-6)
+  // If Monday (1), we want today (0 diff)
+  // If Tuesday (2), we want yesterday (-1 diff)
+  const diff = d.getDate() - (day === 0 ? 6 : day - 1);
+  const monday = new Date(d.setDate(diff));
+  monday.setHours(0, 0, 0, 0);
+  return monday.toISOString().split('T')[0];
 }

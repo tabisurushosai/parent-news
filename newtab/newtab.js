@@ -103,9 +103,42 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // 週次まとめを表示する関数
+    async function displayWeeklyDigests() {
+        newsContainer.innerHTML = '';
+        const digests = await storage.getWeeklyDigests();
+
+        if (digests.length === 0) {
+            newsContainer.innerHTML = '<div class="loading">週次まとめがまだありません。月曜日の朝に自動作成されます。</div>';
+            return;
+        }
+
+        digests.forEach(digest => {
+            const card = document.createElement('div');
+            card.className = 'news-card digest-card';
+            
+            const articlesHtml = (digest.topArticles || []).map(a => 
+                `<li><a href="${a.link}" target="_blank">${a.title}</a> <span class="digest-source">(${a.source})</span></li>`
+            ).join('');
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <h2>${digest.weekId} 週のまとめ</h2>
+                </div>
+                <div class="news-summary">${digest.summary.replace(/\n/g, '<br>')}</div>
+                <div class="digest-articles">
+                    <h3>紹介された主な記事</h3>
+                    <ul>${articlesHtml}</ul>
+                </div>
+            `;
+            newsContainer.appendChild(card);
+        });
+    }
+
     // 検索入力のイベントリスナー
     searchInput.addEventListener('input', (e) => {
         currentSearchQuery = e.target.value.trim();
+        if (currentCategory === 'weekly') return;
         displayArticles(allArticles, currentCategory, currentSearchQuery);
     });
 
@@ -162,7 +195,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.target.classList.add('active');
 
             currentCategory = e.target.getAttribute('data-category');
-            displayArticles(allArticles, currentCategory, currentSearchQuery);
+            if (currentCategory === 'weekly') {
+                searchInput.style.display = 'none';
+                displayWeeklyDigests();
+            } else {
+                searchInput.style.display = 'block';
+                displayArticles(allArticles, currentCategory, currentSearchQuery);
+            }
         }
     });
 
