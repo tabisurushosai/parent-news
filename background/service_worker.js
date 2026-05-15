@@ -1,5 +1,5 @@
 import { feeds } from '../lib/feeds.js';
-import { parseRSS } from '../lib/parser.js';
+import { parseRSS, parseMEXTSubsidies } from '../lib/parser.js';
 import { storage } from '../lib/storage.js';
 import { ai } from '../lib/ai.js';
 
@@ -26,10 +26,16 @@ async function fetchFeeds() {
     try {
       const response = await fetch(feed.url);
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      const xml = await response.text();
-      console.log(`Fetched ${feed.name}: ${xml.length} bytes`);
+      const content = await response.text();
+      console.log(`Fetched ${feed.name}: ${content.length} bytes`);
       
-      const articles = parseRSS(xml);
+      let articles = [];
+      if (feed.type === 'html') {
+        articles = parseMEXTSubsidies(content);
+      } else {
+        articles = parseRSS(content);
+      }
+      
       articles.forEach(a => {
         a.source = feed.name;
         // Default category from feed, but AI will refine it
