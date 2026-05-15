@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let allArticles = [];
     let currentCategory = 'all';
     let currentSearchQuery = '';
+    let settings = {};
 
     // テキストをハイライトする関数
     function highlightText(text, query) {
@@ -29,7 +30,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         // カテゴリフィルタ
         if (category === 'all') {
-            filteredArticles = articles;
+            // 設定で有効なカテゴリのみ表示（または「その他」扱い）
+            filteredArticles = articles.filter(article => {
+                const categoryEnabled = settings.categories && settings.categories[article.category] !== false;
+                return categoryEnabled;
+            });
         } else if (category === 'お気に入り') {
             filteredArticles = articles.filter(article => article.isFavorite);
         } else {
@@ -162,6 +167,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     try {
+        // 設定の読み込み
+        settings = await storage.getSettings();
+
+        // 無効なカテゴリのタブを非表示にする
+        if (settings.categories) {
+            document.querySelectorAll('.tab-btn[data-category]').forEach(btn => {
+                const category = btn.getAttribute('data-category');
+                if (category !== 'all' && category !== 'お気に入り') {
+                    if (settings.categories[category] === false) {
+                        btn.style.display = 'none';
+                    }
+                }
+            });
+        }
+
         allArticles = await storage.getArticles();
         
         if (allArticles.length === 0) {
@@ -172,22 +192,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         displayArticles(allArticles, currentCategory, currentSearchQuery);
 
     } catch (error) {
-        console.error('Failed to load articles:', error);
-        newsContainer.innerHTML = '<div class="loading">ニュースの読み込みに失敗しました。</div>';
-    }
-});
-
-function formatDate(dateString) {
-    if (!dateString) return '';
-    try {
-        const date = new Date(dateString);
-        if (isNaN(date.getTime())) return dateString;
-        return `${date.getMonth() + 1}/${date.getDate()} ${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
-    } catch (e) {
-        return dateString;
-    }
-}
-ntainer.innerHTML = '<div class="loading">ニュースの読み込みに失敗しました。</div>';
+        console.error('Failed to load data:', error);
+        newsContainer.innerHTML = '<div class="loading">データの読み込みに失敗しました。</div>';
     }
 });
 

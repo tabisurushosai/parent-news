@@ -3,6 +3,24 @@ import { storage } from '../lib/storage.js';
 async function loadSettings() {
   const settings = await storage.getSettings();
   document.getElementById('favorite-keywords').value = settings.favoriteKeywords.join(', ');
+
+  const categoryList = document.getElementById('category-list');
+  categoryList.innerHTML = '';
+  
+  for (const [category, enabled] of Object.entries(settings.categories)) {
+    const label = document.createElement('label');
+    label.className = 'category-item';
+    
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.name = 'category';
+    checkbox.value = category;
+    checkbox.checked = enabled;
+    
+    label.appendChild(checkbox);
+    label.appendChild(document.createTextNode(' ' + category));
+    categoryList.appendChild(label);
+  }
 }
 
 async function saveSettings() {
@@ -11,8 +29,15 @@ async function saveSettings() {
     .map(k => k.trim())
     .filter(k => k.length > 0);
 
+  const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
+  const categories = {};
+  categoryCheckboxes.forEach(cb => {
+    categories[cb.value] = cb.checked;
+  });
+
   const settings = await storage.getSettings();
   settings.favoriteKeywords = favoriteKeywords;
+  settings.categories = categories;
 
   await storage.saveSettings(settings);
 
