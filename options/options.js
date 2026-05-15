@@ -3,6 +3,7 @@ import { storage } from '../lib/storage.js';
 async function loadSettings() {
   const settings = await storage.getSettings();
   document.getElementById('favorite-keywords').value = settings.favoriteKeywords.join(', ');
+  document.getElementById('api-key').value = settings.geminiApiKey || '';
 
   const categoryList = document.getElementById('category-list');
   categoryList.innerHTML = '';
@@ -38,6 +39,7 @@ async function saveSettings() {
   const settings = await storage.getSettings();
   settings.favoriteKeywords = favoriteKeywords;
   settings.categories = categories;
+  settings.geminiApiKey = document.getElementById('api-key').value.trim();
 
   await storage.saveSettings(settings);
 
