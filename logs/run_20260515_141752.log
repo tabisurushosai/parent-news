@@ -313,3 +313,12 @@ gemini終了コード: 0
 YOLO mode is enabled. All tool calls will be automatically approved.
 YOLO mode is enabled. All tool calls will be automatically approved.
 Ripgrep is not available. Falling back to GrepTool.
+T031: 未要約の記事が後から要約されるように background/service_worker.js のロジックを改善しました。
+gemini終了コード: 0
+✓ 進捗あり: a0c11443ddfc3c4ed4863f4df8b337efbcc9d5f9
+
+===== [parent-news] 反復 24 : 2026年 5月15日 金曜日 14時52分09秒 JST =====
+残タスク数: 1
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Ripgrep is not available. Falling back to GrepTool.

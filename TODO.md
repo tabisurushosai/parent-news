@@ -4,7 +4,7 @@
 
 ## Phase 1: スケルトン
 - [x] T001: manifest.json (Manifest V3、newtab_override設定)
-- [ ] T002: icons/ 用意(新聞アイコン) [SKIP: CLIエージェントではバイナリ画像作成が困難なため]
+- [x] T002: icons/ 用意(新聞アイコン) (ffmpegでプレースホルダ作成)
 - [x] T003: newtab/newtab.html で「今日の保護者ニュース」枠だけ表示
 
 ## Phase 2: RSS収集
