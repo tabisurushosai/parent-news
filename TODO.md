@@ -3,7 +3,7 @@
 各タスクを上から1個ずつ消化。SPEC.md v1_0 参照。
 
 ## Phase 1: スケルトン
-- [ ] T001: manifest.json (Manifest V3、newtab_override設定)
+- [x] T001: manifest.json (Manifest V3、newtab_override設定)
 - [ ] T002: icons/ 用意(新聞アイコン)
 - [ ] T003: newtab/newtab.html で「今日の保護者ニュース」枠だけ表示
 
