@@ -64,9 +64,9 @@ async function fetchFeeds() {
       for (const article of toProcess) {
         if (apiKey) {
           try {
-            const { summary, category } = await ai.summarizeArticle(article);
-            article.summary = summary;
-            article.category = category;
+            const result = await ai.summarizeArticle(article);
+            // Assign all returned fields (summary, category, deadline, target, amount)
+            Object.assign(article, result);
             console.log(`Summarized: ${article.title}`);
           } catch (e) {
             console.error(`AI Summarization failed for ${article.title}:`, e);

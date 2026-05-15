@@ -295,3 +295,12 @@ YOLO mode is enabled. All tool calls will be automatically approved.
 Ripgrep is not available. Falling back to GrepTool.
 (node:13784) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
+lib/storage.js の `markAsRead` における不具合(saveSettings呼び出し)を修正し、T029として完了しました。
+gemini終了コード: 0
+✓ 進捗あり: c7fb79e134da03c369c3e02a71f80f656c9b256c
+
+===== [parent-news] 反復 22 : 2026年 5月15日 金曜日 14時49分32秒 JST =====
+残タスク数: 1
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Ripgrep is not available. Falling back to GrepTool.

@@ -48,3 +48,4 @@
 - [x] T027: モバイル幅対応(iPad/Chrome OS)
 - [x] T028: README完成
 - [x] T029: lib/storage.js の markAsRead バグ修正 (saveSettings -> saveArticles)
+- [x] T030: background/service_worker.js で助成金情報(締切/対象/金額)を抽出・保存するように修正
