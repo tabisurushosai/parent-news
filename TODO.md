@@ -45,5 +45,5 @@
 
 ## Phase 9: 仕上げ
 - [x] T026: ダークモード対応
-- [ ] T027: モバイル幅対応(iPad/Chrome OS)
-- [ ] T028: README完成
+- [x] T027: モバイル幅対応(iPad/Chrome OS)
+- [x] T028: README完成
