@@ -8,8 +8,18 @@
     "alarms"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "https://www.nhk.or.jp/*",
+    "https://www.asahi.com/*",
+    "https://www.yomiuri.co.jp/*",
+    "https://www.mext.go.jp/*",
+    "https://www.kyoiku-shimbun.com/*",
+    "https://www.city.sapporo.jp/*",
+    "https://www.pref.osaka.lg.jp/*",
+    "https://www.city.ageo.lg.jp/*",
+    "https://www.pref.kanagawa.jp/*",
+    "https://www.pref.okinawa.jp/*"
   ],
+  "homepage_url": "https://github.com/tabisurushosai/parent-news",
   "chrome_url_overrides": {
     "newtab": "newtab/newtab.html"
   },
