@@ -32,6 +32,11 @@
 - **データソース**: RSS Feed, Web Scraping
 - **ストレージ**: `chrome.storage.local`
 
+## 公開情報
+
+- **公式リポジトリ**: https://github.com/tabisurushosai/parent-news
+- **プライバシーポリシー**: https://github.com/tabisurushosai/parent-news/blob/main/legal/PRIVACY.md
+
 ## ライセンス
 
 MIT License

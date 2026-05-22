@@ -1,6 +1,6 @@
-# TODO - Parent News
+# Completed Implementation Checklist - Parent News
 
-各タスクを上から1個ずつ消化。SPEC.md v1_0 参照。
+SPEC.md v1_0 に基づく実装済みタスクの記録。
 
 ## Phase 1: スケルトン
 - [x] T001: manifest.json (Manifest V3、newtab_override設定)
