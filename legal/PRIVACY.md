@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー
 
-Last updated: 2026-05-16
+Last updated: 2026-05-23
 
 ## 日本語
 
@@ -19,18 +19,19 @@ Parent News は、保護者向けの教育・発達・不登校・助成金ニ�
 以下のデータはすべて利用者の端末内 (`chrome.storage.local`) にのみ保存され、開発者のサーバーには送信されません:
 
 - 利用者が設定した Google Gemini API キー
+- 取得した記事の URL、タイトル、配信日、取得元、カテゴリ、RSS / HTML から抽出した説明文・抜粋
+- AI が生成した要約、助成金関連項目、週次まとめ
 - お気に入りに登録した記事の URL とタイトル
 - 既読 / 未読状態
-- カテゴリ絞り込みの選好設定
-- ダークモードなどの表示設定
+- お気に入りキーワード、カテゴリ絞り込みの選好設定
 
 ### 外部サービスとの通信
 
 本拡張機能は、以下の目的で外部サービスと通信します:
 
-1. **ニュースサイトへのアクセス**: 文部科学省、各都道府県・市区町村の教育委員会公式サイト、および教育系メディア (教育新聞、朝日新聞 EduA など) から、公開されているニュース記事の URL・タイトル・本文を取得します。これらのリクエストは、ユーザーがブラウザを利用しているか否かに関わらず、定期的にバックグラウンドで実行されます (`chrome.alarms` による定期実行)。
+1. **ニュースサイトへのアクセス**: 文部科学省、各都道府県・市区町村の教育委員会公式サイト、および教育系メディア (教育新聞、朝日新聞 EduA など) から、公開されているニュース記事の URL・タイトル・説明文・抜粋を取得します。これらのリクエストは、ユーザーがブラウザを利用しているか否かに関わらず、定期的にバックグラウンドで実行されます (`chrome.alarms` による定期実行)。
 
-2. **Google Gemini API への送信**: 取得した記事タイトルと本文を、利用者が設定した Google Gemini API キーを用いて Google Generative Language API (`generativelanguage.googleapis.com`) に送信し、要約を生成します。送信される情報は記事本文のみであり、利用者個人を特定する情報は一切含まれません。
+2. **Google Gemini API への送信**: 取得した記事タイトル、RSS / HTML から抽出した説明文・抜粋、および週次まとめ作成時の既存要約を、利用者が設定した Google Gemini API キーを用いて Google Generative Language API (`generativelanguage.googleapis.com`) に送信し、要約を生成します。送信される情報はニュース記事に関する内容のみであり、利用者個人を特定する情報は一切含まれません。
 
 なお、Google Gemini API の利用にあたっては、Google の[プライバシーポリシー](https://policies.google.com/privacy)および[Generative AI 追加利用規約](https://policies.google.com/terms/generative-ai)も適用されます。
 
@@ -40,7 +41,7 @@ Parent News は、保護者向けの教育・発達・不登校・助成金ニ�
 
 ### 著作権への配慮
 
-ニュース記事の本文は要約処理の入力としてのみ使用され、要約生成後は端末内に保存されません。表示される情報は AI 生成の要約と元記事への URL リンクのみであり、記事の全文転載は行いません。
+ニュース記事から取得した説明文・抜粋は、要約処理および要約未作成時の表示フォールバックのため、利用者の端末内に保存される場合があります。表示される情報は記事タイトル、AI 生成の要約または取得元の抜粋、助成金関連項目、取得元、日付、元記事への URL リンクであり、記事の全文転載は行いません。
 
 ### 13歳未満の利用
 
@@ -69,18 +70,19 @@ The extension does **not collect any personally identifiable information** (name
 The following data is stored **only on the user's local device** (`chrome.storage.local`) and is never transmitted to the developer's servers:
 
 - The Google Gemini API key set by the user
+- Retrieved article URLs, titles, publication dates, sources, categories, and descriptions / excerpts extracted from RSS or HTML
+- AI-generated summaries, grant-related fields, and weekly digests
 - Bookmarked article URLs and titles
 - Read / unread state
-- Category filter preferences
-- Display preferences (e.g. dark mode)
+- Favorite keywords and category filter preferences
 
 ### Communication with External Services
 
 The extension communicates with external services for the following purposes:
 
-1. **News site access**: To retrieve publicly available news article URLs, titles, and body text from MEXT, prefectural / municipal boards of education, and educational media outlets (Kyoiku Shimbun, Asahi Shimbun EduA, etc.). These requests are executed periodically in the background (via `chrome.alarms`), regardless of whether the user is actively using the browser.
+1. **News site access**: To retrieve publicly available news article URLs, titles, and descriptions / excerpts from MEXT, prefectural / municipal boards of education, and educational media outlets (Kyoiku Shimbun, Asahi Shimbun EduA, etc.). These requests are executed periodically in the background (via `chrome.alarms`), regardless of whether the user is actively using the browser.
 
-2. **Google Gemini API**: Retrieved article titles and body text are sent to Google's Generative Language API (`generativelanguage.googleapis.com`) using the user's own API key to generate summaries. Only article content is sent — no user-identifiable information is included.
+2. **Google Gemini API**: Retrieved article titles, descriptions / excerpts extracted from RSS or HTML, and existing summaries used for weekly digests are sent to Google's Generative Language API (`generativelanguage.googleapis.com`) using the user's own API key to generate summaries. Only news article content is sent — no user-identifiable information is included.
 
 Use of the Google Gemini API is also subject to [Google's Privacy Policy](https://policies.google.com/privacy) and the [Generative AI Additional Terms](https://policies.google.com/terms/generative-ai).
 
@@ -90,7 +92,7 @@ The extension does **not sell or transfer any user data to third parties**. User
 
 ### Copyright
 
-Article body text is used solely as input for summary generation and is not stored after processing. The extension displays only AI-generated summaries and links to the original sources — full article reproductions are never shown.
+Descriptions / excerpts retrieved from news articles may be stored on the user's local device for summary generation and as a display fallback when no AI summary is available yet. The extension displays article titles, AI-generated summaries or source excerpts, grant-related fields, sources, dates, and links to the original articles — full article reproductions are never shown.
 
 ### Children's Privacy
 
